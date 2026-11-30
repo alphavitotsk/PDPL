@@ -2,7 +2,8 @@
 
 Bilingual (English / Arabic) self-assessment for Egypt's Personal Data Protection Law (Law 151/2020, ER Ministerial Decree 816/2025, PDPC guidelines v1.1). Built by Alphavito Technology Solutions.
 
-- `public/index.html` — the app (static, no build step). Answers stay in the browser.
+- `public/index.html` — the app (static, no build step). Answers stay in the browser. Includes GA4 and the Meta Pixel (`Lead` event on submit).
+- `public/licence-fee-calculator/index.html` — PDPL licence/permit fee calculator (Decree 816/2025), live at https://pdpl.alphavito.com/licence-fee-calculator/ (`/calculator` redirects there). Linked from the app header.
 - `api/submit.js` — Vercel function. Stores a visitor's results in Neon **only** when they fill in the contact form and tick the consent box.
 - `db/schema.sql` — Neon table (`assessments`).
 

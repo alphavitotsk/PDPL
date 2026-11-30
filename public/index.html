@@ -11,6 +11,12 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());
 gtag('config','G-9JL230B4E2');
 </script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1130033499435832');
+fbq('track','PageView');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,6 +47,7 @@ header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;paddi
 .logo{height:38px;width:auto;display:block}
 .top .name{font-weight:600;font-size:15px;opacity:.9}
 .spacer{flex:1}
+.navlink{text-decoration:none;margin-inline-end:8px;display:inline-block}
 .lang{background:transparent;border:1px solid rgba(255,255,255,.35);color:#F3F6FA;border-radius:8px;padding:6px 12px;cursor:pointer}
 .hero{background:var(--navy);color:#F3F6FA;padding:28px 0 40px}
 .hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px;max-width:760px;font-weight:700}
@@ -132,6 +139,7 @@ input[type=email],input[type=tel]{background:var(--bg);border:1px solid var(--li
 <img class="logo" id="logo" src="logo.png" width="136" height="38" alt="Alphavito Technology Solutions">
 <span class="name" data-t="brand"></span>
 <div class="spacer"></div>
+<a class="lang navlink" href="/licence-fee-calculator/" data-t="calcLink"></a>
 <button class="lang" id="lang" type="button"></button>
 </div></header>
 <section class="hero"><div class="wrap">
@@ -589,7 +597,7 @@ const T = {
   pr:{3:"Critical",2:"High",1:"Medium"},when:{3:"Start now",2:"Within 30 days",1:"Within 90 days"},svc:"Service",ref:"Reference",
   unanswered:n=>`${n} questions are unanswered and counted as gaps.`,
   download:"Download report",dlNo:"Downloading isn’t available here.",dlFail:"The report wasn’t saved.",
-  ctaH:"Need help closing the gaps?",ctaP:"Alphavito can assess, implement and run your PDPL compliance programme.",
+  calcLink:"Licence fee calculator",ctaH:"Need help closing the gaps?",ctaP:"Alphavito can assess, implement and run your PDPL compliance programme.",
   fine:"General guidance based on Law 151/2020, Ministerial Decree 816/2025 and PDPC guidelines (v1.1, January 2026); not legal advice. Your answers stay in this browser unless you choose to send them to Alphavito.",
   reportTitle:"PDPL Readiness Report",generated:"Generated",
   sectors:[["health","Healthcare"],["edu","Education"],["hr","HR, payroll and outsourcing"],["ecom","E-commerce and retail"],["fin","Finance (non-bank), insurance"],["re","Real estate"],["prof","Professional services"],["mfg","Manufacturing and logistics"],["tech","Technology and telecom"],["bank","Bank (Central Bank–supervised)"],["other","Other"]],
@@ -630,7 +638,7 @@ const T = {
   pr:{3:"حرجة",2:"عالية",1:"متوسطة"},when:{3:"ابدأ الآن",2:"خلال 30 يومًا",1:"خلال 90 يومًا"},svc:"الخدمة",ref:"المرجع",
   unanswered:n=>`${n} سؤالًا بلا إجابة وتُحتسب فجوات.`,
   download:"تنزيل التقرير",dlNo:"التنزيل غير متاح هنا.",dlFail:"لم يتم حفظ التقرير.",
-  ctaH:"تحتاج مساعدة لسد الفجوات؟",ctaP:"تستطيع ألفافيتو تقييم برنامج الامتثال وتنفيذه وتشغيله.",
+  calcLink:"حاسبة رسوم الترخيص",ctaH:"تحتاج مساعدة لسد الفجوات؟",ctaP:"تستطيع ألفافيتو تقييم برنامج الامتثال وتنفيذه وتشغيله.",
   fine:"إرشادات عامة مبنية على القانون 151/2020 والقرار الوزاري 816/2025 وإرشادات المركز (الإصدار 1.1، يناير 2026)، وليست استشارة قانونية. تبقى إجاباتك في هذا المتصفح ما لم تختر إرسالها إلى ألفافيتو.",
   reportTitle:"تقرير الجاهزية لقانون حماية البيانات",generated:"تاريخ الإنشاء",
   sectors:[["health","الرعاية الصحية"],["edu","التعليم"],["hr","الموارد البشرية والرواتب"],["ecom","التجارة الإلكترونية والتجزئة"],["fin","التمويل غير المصرفي والتأمين"],["re","العقارات"],["prof","الخدمات المهنية"],["mfg","الصناعة والخدمات اللوجستية"],["tech","التقنية والاتصالات"],["bank","بنك (خاضع للبنك المركزي)"],["other","أخرى"]],
@@ -752,6 +760,7 @@ async function sendLead(extra,r){
     body:JSON.stringify(Object.assign({consent:true,lang:S.lang,profile:S.profile,answers:S.answers,score:r.score,gaps:r.gaps.map(q=>q.id)},extra))});
   if(!res.ok) throw new Error(res.status);
   if(window.gtag) gtag('event','pdpl_lead_submitted',{source:extra.source,score:r.score,lang:S.lang});
+  if(window.fbq) fbq('track','Lead',{content_name:extra.source});
 }
 function setupLead(r){ const f=$("lead"); if(!f) return; const msg=$("leadmsg");
   f.onsubmit=async e=>{ e.preventDefault(); const t=L(), d=Object.fromEntries(new FormData(f)), phone=normPhone(d.phone);

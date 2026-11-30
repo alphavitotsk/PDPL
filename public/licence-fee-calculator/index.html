@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDPL Licence Fee Calculator — Alphavito</title>
+<meta name="description" content="Estimate Egypt PDPL licence and permit fees under Executive Regulations Decree 816/2025: controller/processor licences, permits, cross-border transfer, direct e-marketing and CCTV add-ons.">
+<link rel="canonical" href="https://pdpl.alphavito.com/licence-fee-calculator/">
+<link rel="icon" href="/logo.png">
+<meta property="og:title" content="PDPL Licence Fee Calculator — Alphavito">
+<meta property="og:description" content="Estimate your PDPC licence or permit fees under Egypt's PDPL (Law 151/2020, Decree 816/2025).">
+<meta property="og:url" content="https://pdpl.alphavito.com/licence-fee-calculator/">
+<meta property="og:type" content="website">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9JL230B4E2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-9JL230B4E2');
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1130033499435832');
+fbq('track','PageView');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: inputs on the left, live fee breakdown on the right, gazette band table below. Brand: Alphavito orange + blue. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #16202e;
+  --muted: #566173;
+  --line: #e2e6ec;
+  --accent: #d93a00;        /* Alphavito orange, darkened for text contrast */
+  --accent-soft: #fff0e8;
+  --blue: #1462d6;          /* Alphavito blue, darkened for text contrast */
+  --blue-soft: #e8f0fd;
+  --good: #17703f;
+  --good-soft: #e3f4ea;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151d; --surface: #182029; --ink: #e9edf3; --muted: #a3adbb; --line: #2b3542;
+    --accent: #ff7a45; --accent-soft: #3a2318; --blue: #6ea5ff; --blue-soft: #1b2a42;
+    --good: #6fd39a; --good-soft: #17301f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151d; --surface: #182029; --ink: #e9edf3; --muted: #a3adbb; --line: #2b3542;
+  --accent: #ff7a45; --accent-soft: #3a2318; --blue: #6ea5ff; --blue-soft: #1b2a42;
+  --good: #6fd39a; --good-soft: #17301f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; display: flex; flex-direction: column; gap: 22px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 40px; height: 40px; border-radius: 10px; background: #ff4500; color: #fff; display: grid; place-items: center; font: 700 15px var(--display); }
+h1 { margin: 0; font: 700 26px/1.2 var(--display); text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+h2 { margin: 0; font: 600 17px var(--display); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .legend { font-weight: 600; font-size: 14px; }
+.hint { color: var(--muted); font-size: 13px; }
+select, input[type="text"], input[type="number"] {
+  min-height: 44px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 15px var(--body); padding: 0 12px; width: 100%;
+}
+input[type="text"] { font-variant-numeric: tabular-nums; }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-size: 14px; font-weight: 500; }
+.seg input { accent-color: var(--blue); width: 16px; height: 16px; }
+.seg label:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+.seg label:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
+.presets button:hover { border-color: var(--blue); }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.divider { height: 1px; background: var(--line); }
+.total { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 12px; background: var(--accent-soft); }
+.total .big { font: 700 38px/1.1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.total .lbl { font-weight: 600; font-size: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kpi { padding: 14px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 2px; }
+.kpi .v { font: 700 22px var(--display); font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.hit td { background: var(--blue-soft); font-weight: 600; }
+td.cellhit { background: var(--blue-soft); font-weight: 700; outline: 2px solid var(--blue); outline-offset: -2px; }
+.tablebox { overflow-x: auto; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--good-soft); color: var(--good); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 9px; border: none; background: var(--blue); color: #fff; font: 600 14px var(--body); cursor: pointer; }
+:root[data-theme="dark"] .btn { color: #0b1220; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0b1220; } }
+.status { font-size: 13px; color: var(--muted); }
+.notes { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.notes p { margin: 0; max-width: 90ch; }
+@media (prefers-reduced-motion: no-preference) { .big { transition: color .2s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <a href="/" aria-label="PDPL Readiness Check home" style="text-decoration:none"><div class="mark" aria-hidden="true">AV</div></a>
+      <div>
+        <h1>PDPL Licence Fee Calculator</h1>
+        <div class="sub">Egypt Personal Data Protection Law 151/2020 · Executive Regulations, Decree 816 of 2025</div>
+      </div>
+    </div>
+    <span class="sub"><a href="/" style="color:var(--blue);font-weight:600">← PDPL Readiness Check</a> · <a href="https://www.alphavito.com" target="_blank" rel="noopener" style="color:inherit">Alphavito Technology Solutions</a></span>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Your organisation</h2>
+
+      <fieldset>
+        <span class="legend">Applicant</span>
+        <div class="seg" id="applicant">
+          <label for="ap-company"><input type="radio" name="applicant" id="ap-company" value="company" checked>Company</label>
+          <label for="ap-person"><input type="radio" name="applicant" id="ap-person" value="person">Individual</label>
+          <label for="ap-assoc"><input type="radio" name="applicant" id="ap-assoc" value="association">Association</label>
+          <label for="ap-synd"><input type="radio" name="applicant" id="ap-synd" value="syndicate">Syndicate</label>
+          <label for="ap-club"><input type="radio" name="applicant" id="ap-club" value="club">Club</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <span class="legend">Authorisation</span>
+        <div class="seg">
+          <label for="au-licence"><input type="radio" name="auth" id="au-licence" value="licence" checked>Licence (ongoing, yearly fee)</label>
+          <label for="au-permit"><input type="radio" name="auth" id="au-permit" value="permit">Permit (one purpose, up to 12 months)</label>
+        </div>
+        <span class="hint" id="auth-hint">Individuals can only hold a permit (Art. 22).</span>
+      </fieldset>
+
+      <fieldset>
+        <span class="legend">Role</span>
+        <div class="seg">
+          <label for="ro-both"><input type="radio" name="role" id="ro-both" value="both" checked>Controller and processor</label>
+          <label for="ro-ctrl"><input type="radio" name="role" id="ro-ctrl" value="single">Controller only</label>
+          <label for="ro-proc"><input type="radio" name="role" id="ro-proc" value="single">Processor only</label>
+        </div>
+        <span class="hint">A controller-only or processor-only licence or permit costs half (Art. 19, 20).</span>
+      </fieldset>
+
+      <div class="field">
+        <label for="records">Number of individuals' records</label>
+        <input type="text" id="records" inputmode="numeric" value="168,400" autocomplete="off">
+        <span class="hint">Use the total of distinct individuals from your record of processing. For clubs, the number of members.</span>
+        <div class="presets" aria-label="Example sizes">
+          <button type="button" data-v="80000">80k</button>
+          <button type="button" data-v="168400">168k</button>
+          <button type="button" data-v="750000">750k</button>
+          <button type="button" data-v="1500000">1.5M</button>
+          <button type="button" data-v="3200000">3.2M</button>
+          <button type="button" data-v="6000000">6M</button>
+        </div>
+      </div>
+
+      <div class="field" id="dur-field">
+        <label for="duration">Permit duration</label>
+        <select id="duration">
+          <option value="0">1 to 3 months</option>
+          <option value="1">More than 3 up to 6 months</option>
+          <option value="2">More than 6 up to 9 months</option>
+          <option value="3" selected>More than 9 months up to 1 year</option>
+        </select>
+      </div>
+
+      <div class="divider"></div>
+      <h2>Add-on licences</h2>
+
+      <label for="xborder" class="seg" style="gap:10px"><span style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500"><input type="checkbox" id="xborder" checked style="width:18px;height:18px;accent-color:var(--blue)">Transfer data outside Egypt (cross-border, 50%, Art. 27)</span></label>
+
+      <div class="row2">
+        <div class="field">
+          <label for="emk">Direct e-marketing (Art. 29)</label>
+          <select id="emk">
+            <option value="0">None</option>
+            <option value="0.10" selected>Own goods or services – Class 2 (10%)</option>
+            <option value="0.25">For others – Class 1 (25%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cctv">CCTV in public places (Art. 31)</label>
+          <select id="cctv">
+            <option value="none" selected>None</option>
+            <option value="licence">Licence – 1,000 EGP per 3 years</option>
+            <option value="permit">Permit – 500 EGP per year</option>
+          </select>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card" aria-labelledby="out-h" aria-live="polite">
+      <h2 id="out-h">Fees</h2>
+      <div class="total">
+        <span class="lbl" id="total-lbl">Yearly fees</span>
+        <span class="big" id="total">0 EGP</span>
+        <span class="hint" id="total-note"></span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="hint" id="k1-l">First year</span><span class="v" id="k1">0</span></div>
+        <div class="kpi"><span class="hint" id="k2-l">Over 3 years</span><span class="v" id="k2">0</span></div>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Item</th><th>Basis</th><th class="num">EGP</th></tr></thead>
+          <tbody id="breakdown"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="copy">Copy summary</button>
+        <span class="status" id="copy-status" role="status"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="band-h">
+    <h2 id="band-h">Where you sit in the gazette table</h2>
+    <div class="tablebox" id="bands"></div>
+  </section>
+
+  <section class="card" aria-labelledby="lp-h">
+    <h2 id="lp-h">Licence or permit?</h2>
+    <p style="margin:0" id="lp-compare"></p>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Question</th><th>Licence (Art. 19)</th><th>Permit (Art. 20)</th></tr></thead>
+        <tbody>
+          <tr><td>What is it for?</td><td>Ongoing processing that is part of the business: customers, employees, suppliers</td><td>One specific purpose: a campaign, survey, study, event or short project</td></tr>
+          <tr><td>How long?</td><td>Ongoing; yearly fee; renew at least 3 months before it ends (Art. 40)</td><td>Up to one calendar year; can be renewed more than once, at least 1 month before it ends (Art. 40)</td></tr>
+          <tr><td>Who can hold it?</td><td>Companies and other legal persons; associations, syndicates and clubs at fixed fees</td><td>Companies and individuals; an individual holder also acts as the DPO (Art. 38)</td></tr>
+          <tr><td>What can the holder do?</td><td>Process for all purposes in the licence</td><td>Collect, keep, process and transfer data only for the stated purpose</td></tr>
+          <tr><td>PDPC check</td><td>Licence conditions (Art. 21, 35)</td><td>The PDPC judges whether the purpose really is temporary; an ongoing purpose needs a licence</td></tr>
+          <tr><td>Use it when</td><td>Processing continues past 12 months, or covers several purposes</td><td>The purpose ends within 12 months and is separate from day-to-day business</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notes">
+    <p><strong>Source:</strong> Executive Regulations of Law 151/2020, Decree 816 of 2025 (Official Gazette no. 244 (a), 1 November 2025), Articles 19, 20, 27, 29 and 31. Fees are yearly unless stated. Above 5 million records the licence fee is the legal maximum of 666,666 EGP a year (2 million EGP over three years).</p>
+    <p>Indicative only. The PDPC confirms the fee when it reviews the application on its portal. The three-year figure assumes the same record count and options each year. Not legal advice.</p>
+    <p>Alphavito Technology Solutions · Nasr City, Cairo · sales@alphavito.com</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var LEGAL_MAX = 666666;
+  var segs = [
+    { from: 0, to: 100000, label: '1 – 100,000', fee: 'Exempt' },
+    { from: 100000, to: 1000000, label: '100,001 – 1,000,000', fee: '200 – 1,000 (+100 per 100k)' },
+    { from: 1000000, to: 2000000, label: '1,000,001 – 2,000,000', fee: '5,000 – 50,000 (+5,000 per 100k)' },
+    { from: 2000000, to: 3000000, label: '2,000,001 – 3,000,000', fee: '60,000 – 150,000 (+10,000 per 100k)' },
+    { from: 3000000, to: 4000000, label: '3,000,001 – 4,000,000', fee: '165,000 – 300,000 (+15,000 per 100k)' },
+    { from: 4000000, to: 5000000, label: '4,000,001 – 5,000,000', fee: '320,000 – 500,000 (+20,000 per 100k)' },
+    { from: 5000000, to: Infinity, label: 'Over 5,000,000', fee: '666,666 (legal maximum)' }
+  ];
+  var permitRows = [
+    { to: 25000, label: '1 – 25,000', fees: [0, 0, 0, 0] },
+    { to: 250000, label: '25,001 – 250,000', fees: [10000, 15000, 20000, 25000] },
+    { to: 500000, label: '250,001 – 500,000', fees: [12500, 25000, 37500, 50000] },
+    { to: 1000000, label: '500,001 – 1,000,000', fees: [25000, 50000, 75000, 100000] },
+    { to: 2000000, label: '1,000,001 – 2,000,000', fees: [50000, 100000, 150000, 200000] },
+    { to: 3000000, label: '2,000,001 – 3,000,000', fees: [75000, 150000, 225000, 300000] },
+    { to: 4000000, label: '3,000,001 – 4,000,000', fees: [100000, 200000, 300000, 400000] },
+    { to: 5000000, label: '4,000,001 – 5,000,000', fees: [125000, 250000, 375000, 500000] },
+    { to: Infinity, label: 'Over 5,000,000', fees: null }
+  ];
+  var durLabels = ['1–3 months', '3–6 months', '6–9 months', '9–12 months'];
+
+  function licenceFee(r) {
+    if (r <= 100000) return 0;
+    var steps = function (base) { return Math.ceil((r - base) / 100000); };
+    if (r <= 1000000) return 100 * Math.ceil(r / 100000);
+    if (r <= 2000000) return 5000 * steps(1000000);
+    if (r <= 3000000) return 50000 + 10000 * steps(2000000);
+    if (r <= 4000000) return 150000 + 15000 * steps(3000000);
+    if (r <= 5000000) return 300000 + 20000 * steps(4000000);
+    return LEGAL_MAX;
+  }
+  function permitRow(r) { for (var i = 0; i < permitRows.length; i++) if (r <= permitRows[i].to) return i; return permitRows.length - 1; }
+  function val(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+  function records() { var n = parseInt(String($('records').value).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+  function calc() {
+    var ap = val('applicant');
+    var isFixed = ap === 'association' || ap === 'syndicate' || ap === 'club';
+    var permitOnly = ap === 'person';
+    $('au-licence').disabled = permitOnly;
+    if (permitOnly) $('au-permit').checked = true;
+    var auth = val('auth');
+    var isPermit = auth === 'permit';
+    if (isFixed) { $('au-licence').checked = true; $('au-permit').disabled = true; auth = 'licence'; isPermit = false; } else { $('au-permit').disabled = false; }
+    ['ro-both', 'ro-ctrl', 'ro-proc'].forEach(function (id) { $(id).disabled = isFixed; });
+    $('auth-hint').textContent = permitOnly ? 'Individuals can only hold a permit (Art. 22).' : isFixed ? 'Associations, syndicates and clubs pay a fixed yearly licence fee (Art. 19).' : 'A licence is for ongoing processing; a permit covers one purpose for up to 12 months (Art. 20).';
+    $('dur-field').style.display = isPermit ? '' : 'none';
+
+    var r = records();
+    var half = !isFixed && val('role') === 'single';
+    var rows = [];
+    var base = 0, baseBasis = '', baseLabel = '', note = '', unknown = false;
+
+    if (isFixed) {
+      if (ap === 'association') { base = 5000; baseBasis = 'Fixed fee'; }
+      else if (ap === 'syndicate') { base = 10000; baseBasis = 'Fixed fee'; }
+      else { base = r < 50000 ? 20000 : 50000; baseBasis = r < 50000 ? 'Club, under 50,000 member records' : 'Club, 50,000 member records or more'; }
+      baseLabel = 'Processing licence (members’ data)';
+    } else if (!isPermit) {
+      base = licenceFee(r);
+      baseLabel = half ? 'Controller-only or processor-only licence' : 'Controller and processor licence';
+      baseBasis = r > 5000000 ? 'Over 5M records: legal maximum' : r <= 100000 ? 'Up to 100,000 records: exempt' : 'Band up to ' + fmt(Math.min(Math.ceil(r / 100000) * 100000, 5000000)) + ' records';
+      if (half) { base = base / 2; baseBasis += ' · half'; }
+    } else {
+      var pr = permitRows[permitRow(r)];
+      var d = parseInt($('duration').value, 10);
+      baseLabel = half ? 'Controller-only or processor-only permit' : 'Controller and processor permit';
+      if (!pr.fees) { unknown = true; base = 0; baseBasis = 'Over 5M records: legal maximum – confirm with PDPC'; }
+      else { base = pr.fees[d]; baseBasis = pr.label + ' records · ' + durLabels[d]; if (half) { base = base / 2; baseBasis += ' · half'; } }
+    }
+    rows.push([baseLabel, baseBasis, unknown ? 'Legal max.' : fmt(base)]);
+
+    var yearly = base;
+    if ($('xborder').checked) { var x = base * 0.5; rows.push(['Cross-border transfer ' + (isPermit ? 'permit' : 'licence'), '50% of the ' + (isPermit ? 'permit' : 'licence') + ' fee', fmt(x)]); yearly += x; }
+    var em = parseFloat($('emk').value);
+    if (em > 0) { var e = base * em; rows.push(['E-marketing ' + (em === 0.25 ? 'Class 1 (for others)' : 'Class 2 (own)'), Math.round(em * 100) + '% of the ' + (isPermit ? 'permit' : 'licence') + ' fee', fmt(e)]); yearly += e; }
+    var cctv = $('cctv').value, cctvFirst = 0, cctv3 = 0;
+    if (cctv === 'licence') { rows.push(['CCTV in public places – licence', '1,000 EGP per 3 years', '1,000']); cctvFirst = 1000; cctv3 = 1000; }
+    if (cctv === 'permit') { rows.push(['CCTV in public places – permit', '500 EGP per year', '500']); cctvFirst = 500; cctv3 = 1500; }
+    var acc = 0;
+
+    var tb = rows.map(function (rw) { return '<tr><td>' + rw[0] + '</td><td>' + rw[1] + '</td><td class="num">' + rw[2] + '</td></tr>'; }).join('');
+    $('breakdown').innerHTML = tb;
+
+    var first = yearly + cctvFirst + acc;
+    if (isPermit) {
+      $('total-lbl').textContent = 'Permit fees for the period';
+      $('total').textContent = unknown ? 'Legal maximum' : fmt(yearly + cctvFirst + acc) + ' EGP';
+      $('k1-l').textContent = 'Permit period'; $('k1').textContent = durLabels[parseInt($('duration').value, 10)];
+      $('k2-l').textContent = 'Monthly equivalent'; var months = [3, 6, 9, 12][parseInt($('duration').value, 10)];
+      $('k2').textContent = unknown ? '—' : fmt((yearly + cctvFirst + acc) / months) + ' EGP';
+      note = 'Paid for the permit period. Renew at least one month before it ends (Art. 40).';
+    } else {
+      $('total-lbl').textContent = 'Yearly fees';
+      $('total').textContent = fmt(yearly + (cctv === 'permit' ? 500 : 0) + acc) + ' EGP';
+      $('k1-l').textContent = 'First year'; $('k1').textContent = fmt(first) + ' EGP';
+      $('k2-l').textContent = 'Over 3 years'; $('k2').textContent = fmt(yearly * 3 + cctv3 + acc * 3) + ' EGP';
+      note = base === 0 && !isFixed ? 'Up to 100,000 records the licence is exempt from fees, but you still need the licence.' : 'Renew the licence at least three months before it ends (Art. 40).';
+    }
+    $('total-note').textContent = note;
+    drawBands(r, isPermit, isFixed);
+    var lp = $('lp-compare');
+    if (isFixed) {
+      lp.textContent = 'Associations, syndicates and clubs processing members’ data take a licence at a fixed yearly fee.';
+    } else {
+      var lic = licenceFee(r), prow = permitRows[permitRow(r)], per = prow.fees ? prow.fees[3] : null;
+      if (half) { lic = lic / 2; if (per !== null) per = per / 2; }
+      var licTxt = r > 5000000 ? 'the legal maximum (' + fmt(lic) + ' EGP a year)' : lic === 0 ? 'exempt (0 EGP)' : fmt(lic) + ' EGP a year';
+      var perTxt = per === null ? 'the legal maximum' : per === 0 ? 'exempt (0 EGP)' : fmt(per) + ' EGP for 9 to 12 months';
+      lp.innerHTML = 'For <strong>' + fmt(r) + '</strong> records' + (half ? ' (single role)' : '') + ': a licence is <strong>' + licTxt + '</strong>; a permit is <strong>' + perTxt + '</strong>.' +
+        (per !== null && per > lic ? ' For ongoing processing the licence is far cheaper; use a permit only for a genuinely temporary purpose.' : '') +
+        (permitOnly ? ' As an individual, only a permit is available.' : '');
+    }
+    window.__summary = [
+      'PDPL licence fee estimate (Decree 816/2025)',
+      'Applicant: ' + document.querySelector('label[for="' + document.querySelector('input[name="applicant"]:checked').id + '"]').textContent + ' · ' + (isPermit ? 'Permit' : 'Licence') + ' · Records: ' + fmt(r)
+    ].concat(rows.map(function (rw) { return rw[0] + ' (' + rw[1] + '): ' + rw[2] + ' EGP'; }))
+     .concat([$('total-lbl').textContent + ': ' + $('total').textContent, isPermit ? '' : 'Over 3 years: ' + $('k2').textContent, 'Indicative only; the PDPC confirms fees on application. Alphavito Technology Solutions.']).filter(Boolean).join('\n');
+  }
+
+  function drawBands(r, isPermit, isFixed) {
+    var html;
+    if (isFixed) {
+      html = '<table><thead><tr><th>Body</th><th class="num">Yearly licence fee (EGP)</th></tr></thead><tbody>' +
+        [['Associations', '5,000', 'association'], ['Syndicates', '10,000', 'syndicate'], ['Clubs, under 50,000 member records', '20,000', 'club-s'], ['Clubs, more than 50,000 member records', '50,000', 'club-l']].map(function (b) {
+          var ap = val('applicant'), key = ap === 'club' ? (r < 50000 ? 'club-s' : 'club-l') : ap;
+          return '<tr class="' + (b[2] === key ? 'hit' : '') + '"><td>' + b[0] + '</td><td class="num">' + b[1] + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    } else if (!isPermit) {
+      html = '<table><thead><tr><th>Individuals’ records</th><th class="num">Yearly fee, controller and processor (EGP)</th></tr></thead><tbody>' +
+        segs.map(function (s) { var hit = r > s.from && r <= s.to || (s.from === 0 && r <= 100000); return '<tr class="' + (hit ? 'hit' : '') + '"><td>' + s.label + '</td><td class="num">' + s.fee + '</td></tr>'; }).join('') +
+        '</tbody></table><p class="hint" style="margin:10px 0 0">Controller-only or processor-only: half. Your band: <span class="pill">' + (r <= 100000 ? 'exempt' : r > 5000000 ? 'legal maximum' : fmt(licenceFee(r)) + ' EGP') + '</span></p>';
+    } else {
+      var ri = permitRow(r), d = parseInt($('duration').value, 10);
+      html = '<table><thead><tr><th>Individuals’ records</th>' + durLabels.map(function (l) { return '<th class="num">' + l + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        permitRows.map(function (p, i) {
+          if (!p.fees) return '<tr class="' + (i === ri ? 'hit' : '') + '"><td>' + p.label + '</td><td class="num" colspan="4">Legal maximum for any period</td></tr>';
+          return '<tr><td' + (i === ri ? ' style="font-weight:600"' : '') + '>' + p.label + '</td>' + p.fees.map(function (f, j) { return '<td class="num' + (i === ri && j === d ? ' cellhit' : '') + '">' + (f ? fmt(f) : 'Exempt') + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table><p class="hint" style="margin:10px 0 0">Controller-only or processor-only permits, for individuals or companies: half (Art. 20).</p>';
+    }
+    $('bands').innerHTML = html;
+  }
+
+  document.querySelectorAll('input, select').forEach(function (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  $('records').addEventListener('blur', function () { var n = records(); $('records').value = n ? fmt(n) : ''; });
+  document.querySelectorAll('.presets button').forEach(function (b) { b.addEventListener('click', function () { $('records').value = fmt(+b.dataset.v); calc(); }); });
+  $('copy').addEventListener('click', function () {
+    var s = $('copy-status');
+    try {
+      navigator.clipboard.writeText(window.__summary).then(function () { s.textContent = 'Summary copied.'; if (window.gtag) gtag('event','pdpl_fee_summary_copied'); }, function () { s.textContent = 'Copy was blocked by the browser; select the table and copy it instead.'; });
+    } catch (e) { s.textContent = 'Copy is not available here; select the table and copy it instead.'; }
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
