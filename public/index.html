@@ -4,19 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PDPL Readiness Check — Alphavito</title>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9JL230B4E2"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());
-gtag('config','G-9JL230B4E2');
-</script>
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1130033499435832');
-fbq('track','PageView');
-</script>
+<!-- Google Analytics 4 and Meta Pixel load only after cookie consent: see /consent.js -->
+<script src="/consent.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -184,6 +173,7 @@ input[type=email],input[type=tel]{background:var(--bg);border:1px solid var(--li
 <div class="c"><a href="https://www.alphavito.com" target="_blank" rel="noopener">www.alphavito.com</a><a href="mailto:pdpl@alphavito.com">pdpl@alphavito.com</a><span dir="ltr">01036789734</span></div>
 </div>
 <p class="fine" data-t="fine"></p>
+<p class="fine" style="margin-top:-22px"><a href="#" data-consent-open data-t="cookies" style="color:inherit"></a></p>
 </main>
 <script>
 const SECTIONS = [
@@ -599,7 +589,7 @@ const T = {
   download:"Download report",dlNo:"Downloading isn’t available here.",dlFail:"The report wasn’t saved.",
   calcLink:"Licence fee calculator",ctaH:"Need help closing the gaps?",ctaP:"Alphavito can assess, implement and run your PDPL compliance programme.",
   fine:"General guidance based on Law 151/2020, Ministerial Decree 816/2025 and PDPC guidelines (v1.1, January 2026); not legal advice. Your answers stay in this browser unless you choose to send them to Alphavito.",
-  reportTitle:"PDPL Readiness Report",generated:"Generated",
+  reportTitle:"PDPL Readiness Report",cookies:"Cookie settings",generated:"Generated",
   sectors:[["health","Healthcare"],["edu","Education"],["hr","HR, payroll and outsourcing"],["ecom","E-commerce and retail"],["fin","Finance (non-bank), insurance"],["re","Real estate"],["prof","Professional services"],["mfg","Manufacturing and logistics"],["tech","Technology and telecom"],["bank","Bank (Central Bank–supervised)"],["other","Other"]],
   tierK:"Your package size",tiers:["Small (up to 100,000 records)","Medium (100,000 – 2 million records)","Large (above 2 million records)"],
   pkgH:"Recommended service package",pkgRows:[["Privacy operations",["A1 light scan, A2 lightweight registers, A3, A4 (form plus mailbox), A5, A6","All A services, platform-based A2 and A4","All A services, integrated platform with APIs"]],["Security",["B1 (MFA), B2 (device and backup encryption), B4, B5, B8, B7 plan","All B services, managed B6","All B services, 24/7 B6 and B7 retainer"]],["Infrastructure",["C3 basic, C4 DPIA where needed","C1 audit, C2 if cameras, C3, C4 with external tests","All C services including C5"]],["Governance",["D1, shared DPO, e-learning","D1, outsourced or coached DPO, role training","D1, DPO support team, full managed compliance"]]],
@@ -640,7 +630,7 @@ const T = {
   download:"تنزيل التقرير",dlNo:"التنزيل غير متاح هنا.",dlFail:"لم يتم حفظ التقرير.",
   calcLink:"حاسبة رسوم الترخيص",ctaH:"تحتاج مساعدة لسد الفجوات؟",ctaP:"تستطيع ألفافيتو تقييم برنامج الامتثال وتنفيذه وتشغيله.",
   fine:"إرشادات عامة مبنية على القانون 151/2020 والقرار الوزاري 816/2025 وإرشادات المركز (الإصدار 1.1، يناير 2026)، وليست استشارة قانونية. تبقى إجاباتك في هذا المتصفح ما لم تختر إرسالها إلى ألفافيتو.",
-  reportTitle:"تقرير الجاهزية لقانون حماية البيانات",generated:"تاريخ الإنشاء",
+  reportTitle:"تقرير الجاهزية لقانون حماية البيانات",cookies:"إعدادات ملفات تعريف الارتباط",generated:"تاريخ الإنشاء",
   sectors:[["health","الرعاية الصحية"],["edu","التعليم"],["hr","الموارد البشرية والرواتب"],["ecom","التجارة الإلكترونية والتجزئة"],["fin","التمويل غير المصرفي والتأمين"],["re","العقارات"],["prof","الخدمات المهنية"],["mfg","الصناعة والخدمات اللوجستية"],["tech","التقنية والاتصالات"],["bank","بنك (خاضع للبنك المركزي)"],["other","أخرى"]],
   tierK:"حجم الباقة",tiers:["صغيرة (حتى 100,000 سجل)","متوسطة (من 100,000 إلى 2 مليون سجل)","كبيرة (أكثر من 2 مليون سجل)"],
   pkgH:"باقة الخدمات المقترحة",pkgRows:[["عمليات الخصوصية",["A1 فحص مبسط، A2 سجلات مبسطة، A3، A4 (نموذج وبريد)، A5، A6","كل خدمات A، مع A2 وA4 على منصة","كل خدمات A، منصة متكاملة مع واجهات برمجية"]],["الأمن",["B1 (التحقق متعدد العوامل)، B2 (تشفير الأجهزة والنسخ)، B4، B5، B8، خطة B7","كل خدمات B، مع B6 مُدار","كل خدمات B، مع B6 على مدار الساعة وعقد احتفاظ B7"]],["البنية التحتية",["C3 أساسي، C4 تقييم أثر عند الحاجة","تدقيق C1، وC2 عند وجود كاميرات، وC3، وC4 مع اختبارات خارجية","كل خدمات C بما فيها C5"]],["الحوكمة",["D1، مسؤول حماية مشترك، تعلم إلكتروني","D1، مسؤول حماية خارجي أو مدعوم، تدريب حسب الدور","D1، فريق دعم لمسؤول الحماية، امتثال مُدار بالكامل"]]],
