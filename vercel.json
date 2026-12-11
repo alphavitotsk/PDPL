@@ -30,5 +30,10 @@
       "destination": "/licence-fee-calculator/",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/submit.js": {
+      "includeFiles": "public/index.html"
+    }
+  }
 }

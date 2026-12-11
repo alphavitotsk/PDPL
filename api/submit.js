@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import { buildReport } from "./_report.js";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MOBILE = /^01[0125]\d{8}$/;
@@ -11,11 +12,10 @@ const normPhone = (v) => str(v, 40).replace(/[\s\-().]/g, "").replace(/^(\+|00)?
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Emails each new lead to Alphavito through Resend. Failures are logged, never shown to the visitor:
+// Emails each new lead to Alphavito through Resend, with the full report (contact, result, action plan,
+// all answers) in the body and as an HTML attachment. Failures are logged, never shown to the visitor:
 // the lead is already stored in Neon.
-async function notify(lead) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+function shortHtml(lead) {
   const rows = [
     ["Source", lead.source === "download" ? "Report download" : "Review request"],
     ["Name", lead.name],
@@ -29,20 +29,38 @@ async function notify(lead) {
     ["Open gaps", lead.gaps.length],
     ["Language", lead.lang === "ar" ? "Arabic" : "English"],
   ].filter(([, v]) => v !== "" && v != null);
-  const html = `<h2>New PDPL Readiness Check lead</h2><table cellpadding="6" style="border-collapse:collapse">${rows
+  return `<h2>New PDPL Readiness Check lead</h2><table cellpadding="6" style="border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#56626E">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`)
     .join("")}</table>`;
+}
+
+async function notify(lead) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  let subject = `PDPL lead: ${lead.name}${lead.profile.company ? ` (${lead.profile.company})` : ""} — ${lead.score}%`;
+  let html, attachments;
+  try {
+    const rep = await buildReport(lead);
+    subject = rep.subject;
+    html = rep.html;
+    const safe = lead.name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40) || "lead";
+    attachments = [{ filename: `PDPL-lead-report-${safe}.html`, content: Buffer.from(rep.attachmentHtml, "utf8").toString("base64") }];
+  } catch (err) {
+    console.error("lead report build failed, sending summary", err);
+    html = shortHtml(lead);
+  }
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         from: process.env.LEAD_FROM || "PDPL Readiness Check <noreply@alphavito.com>",
         to: (process.env.LEAD_NOTIFY_TO || "pdpl@alphavito.com").split(",").map((x) => x.trim()),
         reply_to: lead.email || undefined,
-        subject: `PDPL lead: ${lead.name}${lead.profile.company ? ` (${lead.profile.company})` : ""} — ${lead.score}%`,
+        subject,
         html,
+        attachments,
       }),
     });
     if (!r.ok) console.error("lead email failed", r.status, await r.text());
@@ -98,6 +116,6 @@ export default async function handler(req, res) {
     console.error("submit failed", err);
     return res.status(500).json({ error: "server_error" });
   }
-  await notify({ source, name, email, phone, profile, score, gaps, lang: b.lang });
+  await notify({ source, name, email, phone, profile, answers, score, gaps, lang: b.lang });
   return res.status(201).json({ ok: true });
 }
